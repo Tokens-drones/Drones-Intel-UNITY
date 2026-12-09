@@ -1,50 +1,31 @@
-
 using UnityEngine;
 
 public class CameraSwitcher : MonoBehaviour
 {
     public Camera[] cameras;
 
-    private int currentCamera = 0;
-
     void Start()
     {
-        ActivateCamera(0);
-    }
-
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Alpha1))
+        if (cameras.Length < 3)
         {
-            ActivateCamera(0);
-        }
-
-        if (Input.GetKeyDown(KeyCode.Alpha2))
-        {
-            ActivateCamera(1);
-        }
-
-        if (Input.GetKeyDown(KeyCode.Alpha3))
-        {
-            ActivateCamera(2);
-        }
-    }
-
-    void ActivateCamera(int index)
-    {
-        if (index < 0 || index >= cameras.Length)
+            Debug.LogError("Asigna las tres cámaras en el Inspector.");
             return;
-
-        for (int i = 0; i < cameras.Length; i++)
-        {
-            if (cameras[i] != null)
-            {
-                cameras[i].enabled = (i == index);
-            }
         }
 
-        currentCamera = index;
 
-        Debug.Log("Cámara activa: Dron " + (index + 1));
+        // Cámara 1: arriba a la izquierda
+        cameras[0].rect = new Rect(0f, 0.5f, 0.5f, 0.5f);
+
+        // Cámara 2: arriba a la derecha
+        cameras[1].rect = new Rect(0.5f, 0.5f, 0.5f, 0.5f);
+
+        // Cámara 3: abajo, ocupando todo el ancho
+        cameras[2].rect = new Rect(0f, 0f, 1f, 0.5f);
+
+        // Activar las tres cámaras
+        foreach (Camera cam in cameras)
+        {
+            cam.enabled = true;
+        }
     }
 }
