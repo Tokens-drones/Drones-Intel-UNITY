@@ -40,24 +40,32 @@ public class DronePhotoCapture : MonoBehaviour
 
     // Temporizador de la captura automatica.
     private float timer;
-
     private void Update()
     {
-        // Captura manual con la tecla configurada.
         if (manualKey != KeyCode.None && Input.GetKeyDown(manualKey))
-            CapturePhotoBytes();
+        {
+            Debug.Log("[FOTO] Se presionó la tecla P");
+            byte[] foto = CapturePhotoBytes();
 
-        // Captura automatica por intervalo.
+            if (foto != null)
+                Debug.Log("[FOTO] Captura exitosa: " + foto.Length + " bytes");
+            else
+                Debug.LogError("[FOTO] La captura devolvió NULL");
+        }
+
         if (captureInterval <= 0f)
             return;
 
         timer += Time.deltaTime;
+
         if (timer >= captureInterval)
         {
             timer = 0f;
+            Debug.Log("[FOTO] Captura automática");
             CapturePhotoBytes();
         }
     }
+
 
     // Renderiza la camara del dron, la convierte a JPG y devuelve los bytes.
     // Si saveToDisk esta activo, ademas guarda la foto en disco.
@@ -155,27 +163,29 @@ public class DronePhotoCapture : MonoBehaviour
         }
     }
 
-    // Guarda los bytes JPG en la carpeta configurada dentro de persistentDataPath.
+    // Guarda los bytes JPG en la carpeta configurada.
     private void SaveBytesToDisk(byte[] jpgBytes)
     {
-        try
+        // Obtiene la carpeta raíz del proyecto de Unity
+        string projectPath = Directory.GetParent(Application.dataPath).FullName;
+
+        // Crea la carpeta FotosDrones dentro del proyecto
+        string folderPath = Path.Combine(projectPath, "FotosDrones");
+
+        if (!Directory.Exists(folderPath))
         {
-            string directory = string.IsNullOrEmpty(folderName)
-                ? Application.persistentDataPath
-                : Path.Combine(Application.persistentDataPath, folderName);
-
-            Directory.CreateDirectory(directory);
-
-            string fileName = "drone_" + droneId + "_" + DateTime.Now.ToString("yyyyMMdd_HHmmss_fff") + ".jpg";
-            string fullPath = Path.Combine(directory, fileName);
-
-            File.WriteAllBytes(fullPath, jpgBytes);
-            Debug.Log("[DronePhotoCapture] Dron " + droneId + ": foto guardada en " + fullPath);
+            Directory.CreateDirectory(folderPath);
         }
-        catch (Exception e)
-        {
-            Debug.LogError("[DronePhotoCapture] Dron " + droneId + ": no se pudo guardar la foto. " + e.Message);
-        }
+
+        // Nombre único para cada fotografía
+        string fileName = $"drone_{droneId}_{System.DateTime.Now:yyyyMMdd_HHmmss_fff}.jpg";
+
+        string fullPath = Path.Combine(folderPath, fileName);
+
+        // Guarda la fotografía
+        File.WriteAllBytes(fullPath, jpgBytes);
+
+        Debug.Log("[DronePhotoCapture] Foto guardada en: " + fullPath);
     }
 
     // Libera las texturas al destruir el componente.

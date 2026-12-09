@@ -800,9 +800,9 @@ MonoBehaviour:
   - {fileID: 2058492421}
   - {fileID: 1823213173}
   - {fileID: 996616722}
-  moveSpeed: 20
-  verticalSpeed: 3
-  rotationSpeed: 80
+  moveSpeed: 1000
+  verticalSpeed: 10
+  rotationSpeed: 50
   tiltSpeed: 60
 --- !u!1001 &666631920
 PrefabInstance:
@@ -907,6 +907,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: decdd38dff6d8ed43982d6bd6771a329, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MedirPersonas
+--- !u!1 &801925012 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: 5998443c99ca4fb429ef5ea1938d6721, type: 3}
+  m_PrefabInstance: {fileID: 996616721}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -956,6 +961,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &959763600 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: 5998443c99ca4fb429ef5ea1938d6721, type: 3}
+  m_PrefabInstance: {fileID: 1823213172}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &962343755
 GameObject:
   m_ObjectHideFlags: 0
@@ -1175,13 +1185,37 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8897093224900880590, guid: 5998443c99ca4fb429ef5ea1938d6721, type: 3}
       insertIndex: -1
       addedObject: {fileID: 962343756}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: 5998443c99ca4fb429ef5ea1938d6721, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 996616724}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: 5998443c99ca4fb429ef5ea1938d6721, type: 3}
 --- !u!4 &996616722 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8897093224900880590, guid: 5998443c99ca4fb429ef5ea1938d6721, type: 3}
   m_PrefabInstance: {fileID: 996616721}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &996616724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 801925012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c636bee1274d7194b248cd1886f67d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DronePhotoCapture
+  droneId: 2
+  droneCamera: {fileID: 962343759}
+  captureInterval: 0
+  manualKey: 112
+  width: 640
+  height: 480
+  jpgQuality: 75
+  saveToDisk: 1
+  folderName: DronePhotos
 --- !u!1001 &1070294553
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1727,13 +1761,37 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8897093224900880590, guid: 5998443c99ca4fb429ef5ea1938d6721, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2002376238}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: 5998443c99ca4fb429ef5ea1938d6721, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1823213175}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: 5998443c99ca4fb429ef5ea1938d6721, type: 3}
 --- !u!4 &1823213173 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8897093224900880590, guid: 5998443c99ca4fb429ef5ea1938d6721, type: 3}
   m_PrefabInstance: {fileID: 1823213172}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1823213175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 959763600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c636bee1274d7194b248cd1886f67d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DronePhotoCapture
+  droneId: 1
+  droneCamera: {fileID: 2002376241}
+  captureInterval: 0
+  manualKey: 112
+  width: 640
+  height: 480
+  jpgQuality: 75
+  saveToDisk: 1
+  folderName: DronePhotos
 --- !u!1001 &1844771645
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2132,6 +2190,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: 5998443c99ca4fb429ef5ea1938d6721, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2058492423}
+    - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: 5998443c99ca4fb429ef5ea1938d6721, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2058492424}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: 5998443c99ca4fb429ef5ea1938d6721, type: 3}
 --- !u!4 &2058492421 stripped
 Transform:
@@ -2150,6 +2211,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c96d5401c805b49468e02bf6cb1f3377, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MedirDron
+--- !u!114 &2058492424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 352301760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c636bee1274d7194b248cd1886f67d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DronePhotoCapture
+  droneId: 0
+  droneCamera: {fileID: 330585545}
+  captureInterval: 0
+  manualKey: 112
+  width: 640
+  height: 480
+  jpgQuality: 75
+  saveToDisk: 1
+  folderName: DronePhotos
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
